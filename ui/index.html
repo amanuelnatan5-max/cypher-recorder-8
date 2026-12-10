@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cypher Recorder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cypher Recorder</h1>
+    <div class="chips">
+      <span class="chip" id="chip-enc">Encoder: checking</span>
+      <span class="chip" id="chip-key">Shortcut Ctrl+Alt+F9</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <main>
+    <section class="panel rec">
+      <div id="timer">00:00:00</div>
+      <div id="state-label">Ready to record</div>
+      <button id="btn-rec" class="big start">Start recording</button>
+      <div class="row">
+        <button id="btn-pause" disabled>Pause</button>
+        <button id="btn-shot">Take screenshot</button>
+      </div>
+      <p class="hint">Records the whole desktop at 1920 x 1080, 30 FPS, MP4 (H.264).</p>
+    </section>
+
+    <section class="panel audio">
+      <h2>Audio</h2>
+      <div class="src">
+        <div class="src-head"><span>System audio</span><span id="sys-pill" class="pill gray">-</span></div>
+        <div class="meter"><div id="sys-bar"></div></div>
+        <div class="small" id="sys-dev"></div>
+        <label class="check"><input type="checkbox" id="record_system"> Record system audio</label>
+        <label class="slider">Volume <input type="range" id="system_gain" min="0" max="200" value="100"><output id="system_gain_v">100%</output></label>
+      </div>
+      <div class="src">
+        <div class="src-head"><span>Microphone</span><span id="mic-pill" class="pill gray">-</span></div>
+        <div class="meter"><div id="mic-bar"></div></div>
+        <div class="small" id="mic-detail"></div>
+        <div class="row">
+          <select id="mic_device"></select>
+          <button id="btn-mics" title="Look for newly connected microphones">Refresh</button>
+        </div>
+        <label class="check"><input type="checkbox" id="record_mic"> Record microphone</label>
+        <label class="slider">Volume <input type="range" id="mic_gain" min="0" max="200" value="100"><output id="mic_gain_v">100%</output></label>
+      </div>
+    </section>
+
+    <section class="panel settings">
+      <h2>Recording settings</h2>
+      <label class="field">Quality
+        <select id="quality">
+          <option value="low">Low (smallest files, lightest on the CPU)</option>
+          <option value="medium">Medium (recommended)</option>
+          <option value="high">High (largest files)</option>
+        </select>
+      </label>
+      <label class="field">Encoder
+        <select id="encoder">
+          <option value="auto">Automatic (Quick Sync, else CPU)</option>
+          <option value="qsv">Intel Quick Sync, fall back to CPU</option>
+          <option value="cpu">CPU only (x264)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="show_cursor"> Show mouse cursor in recordings</label>
+      <div class="field">Save recordings to
+        <div class="row"><input type="text" id="output_dir" readonly><button id="btn-folder">Change</button></div>
+      </div>
+    </section>
+
+    <section class="panel history">
+      <div class="hist-head"><h2>Saved recordings</h2><div class="row"><button id="btn-open-folder">Open folder</button><button id="btn-refresh">Refresh</button></div></div>
+      <div id="hist"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
