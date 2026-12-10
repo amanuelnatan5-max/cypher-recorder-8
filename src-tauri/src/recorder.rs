@@ -72,7 +72,7 @@ fn spawn_capture(
     add(&mut a, &[if s.show_cursor { "1" } else { "0" }]);
     add(&mut a, &["-rtbufsize", "150M", "-i", "desktop"]);
     // audio: raw PCM from the app's mixer over local TCP
-    add(&mut a, &["-thread_queue_size", "1024", "-use_wallclock_as_timestamps", "1"]);
+    add(&mut a, &["-use_wallclock_as_timestamps", "1"]);
     add(&mut a, &["-f", "s16le", "-ar", "48000", "-ac", "2", "-i"]);
     a.push(format!("tcp://127.0.0.1:{}?listen=1", port));
     add(&mut a, &["-map", "0:v:0", "-map", "1:a:0"]);
